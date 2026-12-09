@@ -1,0 +1,27 @@
+{
+  "manifest": 1,
+  "id": "invoice-desk",
+  "name": "Invoice Desk",
+  "version": "0.1.0",
+  "description": "Make correct, good-looking PDF invoices, quotes and credit notes on your PC: gap-free numbers, VAT by rate, SEPA QR codes, payment and overdue tracking, receivables aging and revenue reports for your accountant.",
+  "author": "SINNON.NET",
+  "homepage": "https://github.com/VitaliKirpuChroma/agi-module-invoice-desk",
+  "license": "MIT",
+  "run": ["python", "main.py"],
+  "needs": ["python"],
+  "ui": "/ui/",
+  "settings": [
+    {"key": "invoice_pattern", "label": "Invoice numbers", "default": "{YYYY}-{seq:04}", "help": "Pattern for invoice numbers: {YYYY}, {YY}, {MM}, {DD} and one {seq} or {seq:04}. A pattern with the year restarts the count each year."},
+    {"key": "quote_pattern", "label": "Quote numbers", "default": "Q{YYYY}-{seq:03}", "help": "Pattern for quote numbers."},
+    {"key": "credit_pattern", "label": "Credit note numbers", "default": "CN{YYYY}-{seq:03}", "help": "Pattern for credit note numbers."},
+    {"key": "rounding", "label": "VAT rounding", "type": "choice", "choices": ["line", "total"], "default": "line", "help": "Round VAT on each line, or once per rate on the total."},
+    {"key": "accent_color", "label": "Accent colour", "default": "#1f5fbf", "help": "Colour of the title and table header on invoices, as #rrggbb."},
+    {"key": "font_path", "label": "Unicode font", "default": "", "help": "A .ttf font embedded when text is outside Western European characters. Empty: Arial or DejaVu Sans when found."},
+    {"key": "overdue_check", "label": "Watch for overdue invoices", "type": "toggle", "default": "true", "help": "Check once a day and send the invoice_overdue event for invoices past their due date."}
+  ],
+  "events": [
+    {"type": "invoice_created", "about": "An invoice, quote or credit note was made final (key: its number, name: the client)."},
+    {"type": "invoice_paid", "about": "An invoice was paid in full (key: its number, name: the client)."},
+    {"type": "invoice_overdue", "about": "An invoice passed its due date unpaid; sent once per invoice by the daily check (key: its number)."}
+  ]
+}

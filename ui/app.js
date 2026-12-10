@@ -98,7 +98,7 @@
     }
     const info = [];
     if (d.payments && d.payments.length) info.push(h('div', { class: 'k-small k-muted', text: 'Payments: ' + d.payments.map((p) => `${p.date} ${money(p.amount, d.currency)}${p.note ? ' (' + p.note + ')' : ''}`).join(', ') }));
-    if (d.pdf) info.push(h('div', { class: 'k-small k-muted', text: 'Saved as ' + d.pdf }));
+    if (d.pdf) info.push(h('div', { class: 'k-small k-muted', title: d.pdf, text: 'Saved as ' + d.pdf.split(/[\\/]/).pop() + ' in your work folder' }));
     const root = h('div', { class: 'k-sheet id-sheet', onclick: (e) => { if (e.target === root) close(); } },
       h('div', { class: 'k-sheet__box', role: 'dialog' },
         h('header', null, h('h3', { class: 'k-grow', text: (d.kind === 'quote' ? 'Quote ' : d.kind === 'credit_note' ? 'Credit note ' : 'Invoice ') + d.label + ' · ' + d.client_name }), stateBadge(d), h('button', { class: 'k-btn k-btn--ghost', text: '✕', onclick: () => close() })),
@@ -303,7 +303,9 @@
   actions(h('button', { class: 'k-btn k-btn--primary', text: '+ New invoice', onclick: () => { editing = null; show('new'); } }));
   const views = { invoices, new: () => newInvoice(editing), clients, reports, business };
   let quiet = false;
+  const opened = /^#doc=(\d+)$/.exec(location.hash); // a link like #doc=12 opens that document over the list
   show = kit.tabs([['invoices', 'Invoices'], ['new', 'New invoice'], ['clients', 'Clients'], ['reports', 'Reports'], ['business', 'Business']], (id, keep) => { if (!quiet) views[id](); });
   const tabShow = show;
   show = (id, silent) => { quiet = !!silent; tabShow(id); quiet = false; };
+  if (opened) openDoc(Number(opened[1]));
 })();
